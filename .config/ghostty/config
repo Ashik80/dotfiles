@@ -4,12 +4,13 @@ foreground = "#dcd7ba"
 
 # font-family = Roboto Mono Nerd Font
 font-family = Iosevka Custom Semi-Extended
-font-size = 17
+font-size = 18
 
 adjust-cell-height = 10%
 adjust-cursor-height = 10%
 cursor-style-blink = false
-custom-shader = shaders/cursor_smear.glsl
+# custom-shader = shaders/cursor_smear.glsl
+custom-shader = shaders/cursor_warp.glsl
 
 shell-integration-features = no-cursor
 
