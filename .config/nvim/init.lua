@@ -555,8 +555,6 @@ require("compile")
 require("clipper")
 
 -- VimProject
--- vim.opt.runtimepath:append("/home/ashik/src/vim-plugin/VimProject")
--- Project picks run fzf in a terminal, so the cwd changes later; rename the tab then.
 local project_pending = false
 autocmd('DirChanged', {
     callback = function()

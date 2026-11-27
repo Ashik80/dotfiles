@@ -4,7 +4,6 @@
   "defaultThinkingLevel": "medium",
   "theme": "dark",
   "tuiMode": "regular",
-  "showCacheMissNotices": true,
   "doubleEscapeAction": "tree",
   "compaction": {
     "enabled": true,
@@ -29,6 +28,12 @@
     "npm:pi-zcode-provider",
     "git:github.com/DietrichGebert/ponytail"
   ],
-  "lastChangelogVersion": "1.5.2",
-  "hideThinkingBlock": false
+  "lastChangelogVersion": "1.6.1",
+  "hideThinkingBlock": false,
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  }
 }

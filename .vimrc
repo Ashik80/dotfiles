@@ -496,9 +496,7 @@ hi! link StatusLineTermNC StatusLineNC
 " hi mkdHeading ctermfg=1
 " hi CocFloating ctermbg=0
 
-" Local plugin development
-" set runtimepath+=/home/ashik/src/vim-plugin/VimProject
-" Project picks run fzf in a terminal, so the cwd changes later; rename the tab then.
+" VimProject
 let g:project_rename_pending = 0
 autocmd DirChanged * if g:project_rename_pending | let g:project_rename_pending = 0 | TabNameFromCwd | endif
 nnoremap <leader>fc :let g:project_rename_pending = 1 <bar> call VimProjectCreate('find ~/src ~/Documents ~/projscripts ~/postgresql ~/dotfiles -type d \( -name node_modules -o -name .git -o -name *cache* -o -name .venv -o -name .cxx -o -name .nx \) -prune -o -type d -print')<CR>
