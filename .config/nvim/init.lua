@@ -556,12 +556,25 @@ require("clipper")
 
 -- VimProject
 -- vim.opt.runtimepath:append("/home/ashik/src/vim-plugin/VimProject")
+-- Project picks run fzf in a terminal, so the cwd changes later; rename the tab then.
+local project_pending = false
+autocmd('DirChanged', {
+    callback = function()
+        if not project_pending then return end
+        project_pending = false
+        vim.cmd('TabNameFromCwd')
+    end,
+})
 vim.keymap.set("n", "<leader>fc", function()
- vim.fn.VimProjectCreate([[
-   find ~/src ~/Documents ~/projscripts ~/postgresql ~/dotfiles \
-     -type d \( -name node_modules -o -name .git -o -name *cache* -o -name .venv -o -name .cxx -o -name .nx \) \
-     -prune -o -type d -print
- ]])
+    project_pending = true
+    vim.fn.VimProjectCreate([[
+    find ~/src ~/Documents ~/projscripts ~/postgresql ~/dotfiles \
+        -type d \( -name node_modules -o -name .git -o -name *cache* -o -name .venv -o -name .cxx -o -name .nx \) \
+        -prune -o -type d -print
+    ]])
 end, { desc = "Create or visit project" })
-vim.keymap.set("n", "<leader>fp", "<cmd>VimProjectOpen<CR>", { desc = "Open saved project" })
+vim.keymap.set("n", "<leader>fp", function()
+    project_pending = true
+    vim.cmd('VimProjectOpen')
+end, { desc = "Open saved project" })
 vim.keymap.set("n", "<leader>ft", "<cmd>VimProjectTerm<CR>", { desc = "Open project shell" })
