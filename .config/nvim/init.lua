@@ -467,6 +467,7 @@ local plugins = {
     'https://github.com/Ashik80/VimExplorer',
     -- 'https://github.com/Ashik80/default16.vim',
     'https://github.com/Ashik80/VimProject',
+    'https://github.com/Ashik80/VimAgents',
     'https://github.com/nanotech/jellybeans.vim',
     'https://github.com/iamcco/markdown-preview.nvim',
     'https://github.com/mason-org/mason.nvim'

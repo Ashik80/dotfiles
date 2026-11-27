@@ -373,6 +373,7 @@ let g:plugins = [
     \ 'https://github.com/Ashik80/default16.vim',
     \ 'https://github.com/nanotech/jellybeans.vim',
     \ 'https://github.com/Ashik80/VimProject',
+    \ 'https://github.com/Ashik80/VimAgents',
     \ 'https://github.com/neoclide/coc.nvim',
     \ 'https://github.com/mhinz/vim-signify',
     \ ]
@@ -498,7 +499,14 @@ hi! link StatusLineTermNC StatusLineNC
 
 " VimProject
 let g:project_rename_pending = 0
-autocmd DirChanged * if g:project_rename_pending | let g:project_rename_pending = 0 | TabNameFromCwd | endif
+function! s:ProjectRenameOnDirChanged() abort
+    if !g:project_rename_pending
+        return
+    endif
+    let g:project_rename_pending = 0
+    TabNameFromCwd
+endfunction
+autocmd DirChanged * call s:ProjectRenameOnDirChanged()
 nnoremap <leader>fc :let g:project_rename_pending = 1 <bar> call VimProjectCreate('find ~/src ~/Documents ~/projscripts ~/postgresql ~/dotfiles -type d \( -name node_modules -o -name .git -o -name *cache* -o -name .venv -o -name .cxx -o -name .nx \) -prune -o -type d -print')<CR>
 nnoremap <leader>fp :let g:project_rename_pending = 1 <bar> VimProjectOpen<CR>
 nnoremap <leader>ft :VimProjectTerm<CR>
