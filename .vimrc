@@ -366,16 +366,15 @@ nnoremap <leader>tr <cmd>TabNameFromCwd<CR>
 " Plugins
 let g:codeium_enabled = v:false
 let g:plugins = [
-    \ 'https://github.com/Exafunction/windsurf.vim',
-    \ 'https://github.com/SilentGlasses/colorhighlighter',
-    \ 'https://github.com/Ashik80/vim-polyglot',
-    \ 'https://github.com/Ashik80/VimExplorer',
-    \ 'https://github.com/Ashik80/default16.vim',
-    \ 'https://github.com/nanotech/jellybeans.vim',
-    \ 'https://github.com/Ashik80/VimProject',
     \ 'https://github.com/Ashik80/VimAgents',
-    \ 'https://github.com/neoclide/coc.nvim',
+    \ 'https://github.com/Ashik80/VimExplorer',
+    \ 'https://github.com/Ashik80/vim-polyglot',
+    \ 'https://github.com/Ashik80/VimProject',
+    \ 'https://github.com/Exafunction/windsurf.vim',
     \ 'https://github.com/mhinz/vim-signify',
+    \ 'https://github.com/nanotech/jellybeans.vim',
+    \ 'https://github.com/neoclide/coc.nvim',
+    \ 'https://github.com/SilentGlasses/colorhighlighter',
     \ ]
 
 call plugger#setup(g:plugins)

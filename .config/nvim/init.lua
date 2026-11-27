@@ -460,17 +460,16 @@ vim.keymap.set('n', '<leader>tr', '<cmd>TabNameFromCwd<CR>')
 
 -- Plugins
 local plugins = {
-    'https://github.com/Exafunction/windsurf.vim',
-    'https://github.com/neovim/nvim-lspconfig',
-    'https://github.com/lewis6991/gitsigns.nvim',
-    'https://github.com/brenoprata10/nvim-highlight-colors',
-    'https://github.com/Ashik80/VimExplorer',
-    -- 'https://github.com/Ashik80/default16.vim',
-    'https://github.com/Ashik80/VimProject',
     'https://github.com/Ashik80/VimAgents',
-    'https://github.com/nanotech/jellybeans.vim',
+    'https://github.com/Ashik80/VimExplorer',
+    'https://github.com/Ashik80/VimProject',
+    'https://github.com/brenoprata10/nvim-highlight-colors',
+    'https://github.com/Exafunction/windsurf.vim',
     'https://github.com/iamcco/markdown-preview.nvim',
+    'https://github.com/lewis6991/gitsigns.nvim',
     'https://github.com/mason-org/mason.nvim'
+    'https://github.com/nanotech/jellybeans.vim',
+    'https://github.com/neovim/nvim-lspconfig',
 }
 local plugger = require("plugger")
 plugger.setup(plugins)
