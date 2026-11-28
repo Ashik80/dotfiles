@@ -28,7 +28,7 @@
     "npm:pi-zcode-provider",
     "git:github.com/DietrichGebert/ponytail"
   ],
-  "lastChangelogVersion": "1.6.1",
+  "lastChangelogVersion": "1.7.0",
   "hideThinkingBlock": false,
   "notices": {
     "cacheMisses": true,

@@ -467,7 +467,7 @@ local plugins = {
     'https://github.com/Exafunction/windsurf.vim',
     'https://github.com/iamcco/markdown-preview.nvim',
     'https://github.com/lewis6991/gitsigns.nvim',
-    'https://github.com/mason-org/mason.nvim'
+    'https://github.com/mason-org/mason.nvim',
     'https://github.com/nanotech/jellybeans.vim',
     'https://github.com/neovim/nvim-lspconfig',
 }
@@ -576,3 +576,13 @@ vim.keymap.set("n", "<leader>fp", function()
     vim.cmd('VimProjectOpen')
 end, { desc = "Open saved project" })
 vim.keymap.set("n", "<leader>ft", "<cmd>VimProjectTerm<CR>", { desc = "Open project shell" })
+vim.keymap.set("n", "<leader>fT", "<cmd>VimProjectTermNew<CR>", { desc = "New project shell" })
+vim.keymap.set("n", "<leader>fl", "<cmd>VimProjectTermList<CR>", { desc = "List project shells" })
+
+-- VimAgents
+-- vim.opt.runtimepath:append("/home/ashik/src/vim-plugin/VimAgents")
+vim.keymap.set("n", "<leader>lp", "<cmd>Pi<CR>", { desc = "Pi" })
+vim.keymap.set("n", "<leader>lP", "<cmd>PiNew<CR>", { desc = "Pi new" })
+vim.keymap.set("n", "<leader>lc", "<cmd>Claude<CR>", { desc = "Claude" })
+vim.keymap.set("n", "<leader>lC", "<cmd>ClaudeNew<CR>", { desc = "Claude new" })
+vim.keymap.set("n", "<leader>ll", "<cmd>AgentList<CR>", { desc = "List agents" })

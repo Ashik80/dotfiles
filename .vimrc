@@ -509,3 +509,13 @@ autocmd DirChanged * call s:ProjectRenameOnDirChanged()
 nnoremap <leader>fc :let g:project_rename_pending = 1 <bar> call VimProjectCreate('find ~/src ~/Documents ~/projscripts ~/postgresql ~/dotfiles -type d \( -name node_modules -o -name .git -o -name *cache* -o -name .venv -o -name .cxx -o -name .nx \) -prune -o -type d -print')<CR>
 nnoremap <leader>fp :let g:project_rename_pending = 1 <bar> VimProjectOpen<CR>
 nnoremap <leader>ft :VimProjectTerm<CR>
+nnoremap <leader>fT :VimProjectTermNew<CR>
+nnoremap <leader>fl :VimProjectTermList<CR>
+
+" VimAgents
+"set runtimepath+=/home/ashik/src/vim-plugin/VimAgents
+nnoremap <leader>lp :Pi<CR>
+nnoremap <leader>lP :PiNew<CR>
+nnoremap <leader>lc :Claude<CR>
+nnoremap <leader>lC :ClaudeNew<CR>
+nnoremap <leader>ll :AgentList<CR>
