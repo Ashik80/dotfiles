@@ -137,15 +137,17 @@ class PRReviewPoster:
 
         try:
             # Post overall review
-            decision = data.get('overall_decision', 'COMMENT').lower()
+            decision = data.get('overall_decision', 'COMMENT').lower().replace('_', '-')
             overall_body = data.get('overall_body', '')
 
-            self.run_command(
-                ['gh', 'pr', 'review', str(self.pr_number),
-                 f'--{decision}', '--body', overall_body]
-            )
-
-            print("[OK] Overall review posted")
+            if overall_body.strip():
+                self.run_command(
+                    ['gh', 'pr', 'review', str(self.pr_number),
+                     f'--{decision}', '--body', overall_body]
+                )
+                print("[OK] Overall review posted")
+            else:
+                print("[INFO] No overall_body, posting comments without a review verdict")
 
             # Post individual comments
             for i, comment in enumerate(enabled_comments, 1):

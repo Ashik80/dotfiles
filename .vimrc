@@ -73,6 +73,49 @@ command! Inspect call SynGroup()
 " Open terminal in a tab
 command! -nargs=* -complete=shellcmd Term tabnew | term ++curwin <args>
 
+" Home shell in a split; the uppercase variant adds numbered shells
+function! HomeShell(fresh) abort
+    let shells = {}
+    for info in getbufinfo()
+        let shells[fnamemodify(info.name, ':t')] = info.bufnr
+    endfor
+    let name = 'bash-shell'
+    if a:fresh
+        if has_key(shells, name)
+            let suffix = 2
+            while has_key(shells, name . '-' . suffix)
+                let suffix += 1
+            endwhile
+            let name = name . '-' . suffix
+        endif
+    elseif has_key(shells, name)
+        let windows = win_findbuf(shells[name])
+        if empty(windows)
+            execute 'botright sbuffer ' . shells[name]
+        else
+            call win_gotoid(windows[0])
+        endif
+        startinsert
+        return
+    endif
+
+    botright new
+    execute 'resize ' . (&lines / 2)
+    let buffer = bufnr('%')
+    if term_start([&shell], {'curwin': 1, 'cwd': expand('~')}) <= 0
+        execute 'silent! bwipeout! ' . buffer
+        echohl ErrorMsg
+        echomsg 'Could not start shell.'
+        echohl None
+        return
+    endif
+    setlocal bufhidden=hide
+    execute 'file ' . fnameescape(name)
+    startinsert
+endfunction
+nnoremap <silent> <leader>bs :call HomeShell(0)<CR>
+nnoremap <silent> <leader>bS :call HomeShell(1)<CR>
+
 " Terminal settings
 augroup terminal_no_line_numbers
     autocmd!

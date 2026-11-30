@@ -93,6 +93,47 @@ command("Term", function()
     vim.cmd [[tabnew | terminal]]
 end, {})
 
+-- Home shell in a split; the uppercase variant adds numbered shells
+local function home_shell(fresh)
+    local shells = {}
+    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+        shells[vim.fn.fnamemodify(vim.fn.bufname(buf), ":t")] = buf
+    end
+    local name = "bash-shell"
+    if fresh then
+        if shells[name] then
+            local suffix = 2
+            while shells[name .. "-" .. suffix] do
+                suffix = suffix + 1
+            end
+            name = name .. "-" .. suffix
+        end
+    elseif shells[name] then
+        local windows = vim.fn.win_findbuf(shells[name])
+        if #windows == 0 then
+            vim.cmd("botright sbuffer " .. shells[name])
+        else
+            vim.api.nvim_set_current_win(windows[1])
+        end
+        vim.cmd("startinsert")
+        return
+    end
+
+    vim.cmd("botright new")
+    vim.cmd("resize " .. math.floor(vim.o.lines / 2))
+    local buf = vim.api.nvim_get_current_buf()
+    if vim.fn.termopen({ vim.o.shell }, { cwd = vim.fn.expand("~") }) <= 0 then
+        vim.cmd("bwipeout! " .. buf)
+        vim.notify("Could not start shell", vim.log.levels.ERROR)
+        return
+    end
+    vim.bo[buf].bufhidden = "hide"
+    vim.api.nvim_buf_set_name(buf, name)
+    vim.cmd("startinsert")
+end
+vim.keymap.set("n", "<leader>bs", function() home_shell(false) end, { desc = "Home shell" })
+vim.keymap.set("n", "<leader>bS", function() home_shell(true) end, { desc = "New home shell" })
+
 -- Clean no name buffers
 function clean_no_name_buffers()
     local current = vim.api.nvim_get_current_buf()
@@ -466,6 +507,7 @@ local plugins = {
     'https://github.com/brenoprata10/nvim-highlight-colors',
     'https://github.com/Exafunction/windsurf.vim',
     'https://github.com/iamcco/markdown-preview.nvim',
+    'https://github.com/MeanderingProgrammer/render-markdown.nvim',
     'https://github.com/lewis6991/gitsigns.nvim',
     'https://github.com/mason-org/mason.nvim',
     'https://github.com/nanotech/jellybeans.vim',
@@ -586,3 +628,6 @@ vim.keymap.set("n", "<leader>lP", "<cmd>PiNew<CR>", { desc = "Pi new" })
 vim.keymap.set("n", "<leader>lc", "<cmd>Claude<CR>", { desc = "Claude" })
 vim.keymap.set("n", "<leader>lC", "<cmd>ClaudeNew<CR>", { desc = "Claude new" })
 vim.keymap.set("n", "<leader>ll", "<cmd>AgentList<CR>", { desc = "List agents" })
+
+-- Live pi subagent transcript in a split (Alt+S inside a pi terminal)
+require("subagent")

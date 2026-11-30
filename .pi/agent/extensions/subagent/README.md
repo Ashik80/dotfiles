@@ -80,6 +80,10 @@ The matching dotfiles Emacs configuration provides `M-x my/pi-subagent-views`
 a ghostel side window, and follows new output with `tail -f`. Views are never
 auto-opened.
 
+Inside Neovim or Vim, `:PiSubagent` (or `<leader>lv`, or Alt+S while pi
+runs in a VimAgents terminal) opens the transcript in a vertical split and
+follows it with `tail -F`. Ctrl+C in the split closes it.
+
 The active subagent also remains visible inside pi. Its collapsed and expanded
 tool cards show the current tool and update the elapsed-time counter once per
 second. While child processes are active, pi's footer shows
