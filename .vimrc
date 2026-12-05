@@ -62,6 +62,7 @@ nnoremap <C-j> <cmd>cn<CR>
 nnoremap <C-k> <cmd>cp<CR>
 nnoremap g0 <cmd>tabfirst<CR>
 nnoremap g$ <cmd>tablast<CR>
+nnoremap <leader>tn <cmd>tabe<CR>
 
 " Get highlight group
 function! SynGroup()

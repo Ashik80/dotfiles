@@ -56,6 +56,7 @@ vim.keymap.set('n', '<C-j>', '<cmd>cn<CR>')
 vim.keymap.set('n', '<C-k>', '<cmd>cp<CR>')
 vim.keymap.set('n', 'g0', '<cmd>tabfirst<CR>')
 vim.keymap.set('n', 'g$', '<cmd>tablast<CR>')
+vim.keymap.set('n', '<leader>tn', '<cmd>tabe<CR>')
 vim.keymap.set('c', '<Down>', function()
   return vim.fn.pumvisible() == 1 and '<C-n>' or '<Down>'
 end, { expr = true })
@@ -506,7 +507,6 @@ local plugins = {
     'https://github.com/Ashik80/VimProject',
     'https://github.com/brenoprata10/nvim-highlight-colors',
     'https://github.com/Exafunction/windsurf.vim',
-    'https://github.com/iamcco/markdown-preview.nvim',
     'https://github.com/MeanderingProgrammer/render-markdown.nvim',
     'https://github.com/lewis6991/gitsigns.nvim',
     'https://github.com/mason-org/mason.nvim',
@@ -527,6 +527,7 @@ vim.lsp.enable({
     'gopls',
     'terraformls',
     'jdtls',
+    'marksman',
 })
 vim.diagnostic.config({ virtual_text = true })
 
