@@ -63,11 +63,6 @@ end, { expr = true })
 vim.keymap.set('c', '<Up>', function()
   return vim.fn.pumvisible() == 1 and '<C-p>' or '<Up>'
 end, { expr = true })
-if vim.o.diff then
-    vim.keymap.set('n', '<leader>1', '<cmd>diffget LOCAL<CR>')
-    vim.keymap.set('n', '<leader>2', '<cmd>diffget BASE<CR>')
-    vim.keymap.set('n', '<leader>3', '<cmd>diffget REMOTE<CR>')
-end
 vim.keymap.set("t", '<C-w>"', function()
   local reg = vim.fn.getcharstr()
   local text = vim.fn.getreg(reg)
@@ -512,6 +507,7 @@ local plugins = {
     'https://github.com/mason-org/mason.nvim',
     'https://github.com/nanotech/jellybeans.vim',
     'https://github.com/neovim/nvim-lspconfig',
+    'https://github.com/tpope/vim-fugitive',
 }
 local plugger = require("plugger")
 plugger.setup(plugins)
@@ -624,11 +620,11 @@ vim.keymap.set("n", "<leader>fl", "<cmd>VimProjectTermList<CR>", { desc = "List 
 
 -- VimAgents
 -- vim.opt.runtimepath:append("/home/ashik/src/vim-plugin/VimAgents")
-vim.keymap.set("n", "<leader>lp", "<cmd>Pi<CR>", { desc = "Pi" })
-vim.keymap.set("n", "<leader>lP", "<cmd>PiNew<CR>", { desc = "Pi new" })
-vim.keymap.set("n", "<leader>lc", "<cmd>Claude<CR>", { desc = "Claude" })
-vim.keymap.set("n", "<leader>lC", "<cmd>ClaudeNew<CR>", { desc = "Claude new" })
-vim.keymap.set("n", "<leader>ll", "<cmd>AgentList<CR>", { desc = "List agents" })
+vim.keymap.set("n", "<leader>lp", "<cmd>VimAgent pi<CR>", { desc = "Pi" })
+vim.keymap.set("n", "<leader>lP", "<cmd>VimAgentNew pi<CR>", { desc = "Pi new" })
+vim.keymap.set("n", "<leader>lc", "<cmd>VimAgent claude<CR>", { desc = "Claude" })
+vim.keymap.set("n", "<leader>lC", "<cmd>VimAgentNew claude<CR>", { desc = "Claude new" })
+vim.keymap.set("n", "<leader>ll", "<cmd>VimAgentList<CR>", { desc = "List agents" })
 
 -- Live pi subagent transcript in a split (Alt+S inside a pi terminal)
 require("subagent")

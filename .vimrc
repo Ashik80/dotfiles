@@ -419,6 +419,7 @@ let g:plugins = [
     \ 'https://github.com/nanotech/jellybeans.vim',
     \ 'https://github.com/neoclide/coc.nvim',
     \ 'https://github.com/SilentGlasses/colorhighlighter',
+    \ 'https://github.com/tpope/vim-fugitive',
     \ ]
 
 call plugger#setup(g:plugins)
@@ -558,8 +559,8 @@ nnoremap <leader>fl :VimProjectTermList<CR>
 
 " VimAgents
 "set runtimepath+=/home/ashik/src/vim-plugin/VimAgents
-nnoremap <leader>lp :Pi<CR>
-nnoremap <leader>lP :PiNew<CR>
-nnoremap <leader>lc :Claude<CR>
-nnoremap <leader>lC :ClaudeNew<CR>
-nnoremap <leader>ll :AgentList<CR>
+nnoremap <leader>lp :VimAgent pi<CR>
+nnoremap <leader>lP :VimAgentNew pi<CR>
+nnoremap <leader>lc :VimAgent claude<CR>
+nnoremap <leader>lC :VimAgentNew claude<CR>
+nnoremap <leader>ll :VimAgentList<CR>
