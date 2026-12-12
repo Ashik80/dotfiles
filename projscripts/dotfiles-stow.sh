@@ -29,9 +29,9 @@ TARGET="$HOME"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 
 # Machine-local state lives here. These must exist before stowing, otherwise
-# stow folds the directory itself into dotfiles and pi/claude write auth tokens
-# and session history into the repository.
-RUNTIME_DIRS=(.agents .claude .codex .config .local/bin .local/share/applications .pi/agent)
+# stow folds the directory itself into dotfiles and pi/claude/hermes write auth
+# tokens and session history into the repository.
+RUNTIME_DIRS=(.agents .claude .codex .config .hermes .local/bin .local/share/applications .pi/agent)
 
 STOW_FLAGS=()
 if [[ "$DRY_RUN" == 1 ]]; then

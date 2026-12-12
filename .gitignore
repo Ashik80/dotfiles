@@ -33,3 +33,8 @@
 .pi/agent/bin/
 .agents/skills/.trash/
 .asana/config.json
+
+# Hermes Agent: settings only. Credentials (.env, auth.json), sessions, skills,
+# plugins, and caches are machine-local and never committed.
+.hermes/*
+!.hermes/config.yaml
