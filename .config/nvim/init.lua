@@ -624,6 +624,8 @@ vim.keymap.set("n", "<leader>lp", "<cmd>VimAgent pi<CR>", { desc = "Pi" })
 vim.keymap.set("n", "<leader>lP", "<cmd>VimAgentNew pi<CR>", { desc = "Pi new" })
 vim.keymap.set("n", "<leader>lc", "<cmd>VimAgent claude<CR>", { desc = "Claude" })
 vim.keymap.set("n", "<leader>lC", "<cmd>VimAgentNew claude<CR>", { desc = "Claude new" })
+vim.keymap.set("n", "<leader>lh", "<cmd>VimAgent hermes<CR>", { desc = "Hermes" })
+vim.keymap.set("n", "<leader>lH", "<cmd>VimAgentNew hermes<CR>", { desc = "Hermes new" })
 vim.keymap.set("n", "<leader>ll", "<cmd>VimAgentList<CR>", { desc = "List agents" })
 
 -- Live pi subagent transcript in a split (Alt+S inside a pi terminal)

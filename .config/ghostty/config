@@ -16,6 +16,8 @@ shell-integration-features = no-cursor
 
 confirm-close-surface = false
 
+mouse-hide-while-typing = true
+
 # window-decoration = false
 window-decoration = server
 

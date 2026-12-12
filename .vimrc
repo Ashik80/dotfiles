@@ -564,3 +564,5 @@ nnoremap <leader>lP :VimAgentNew pi<CR>
 nnoremap <leader>lc :VimAgent claude<CR>
 nnoremap <leader>lC :VimAgentNew claude<CR>
 nnoremap <leader>ll :VimAgentList<CR>
+nnoremap <leader>lh :VimAgent hermes<CR>
+nnoremap <leader>lH :VimAgentNew hermes<CR>
