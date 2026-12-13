@@ -22,7 +22,7 @@ set guifont=Iosevka\ Custom\ Semi-Extended\ 17
 set mouse=a
 set wildmenu
 set wildoptions=pum
-set wildignore=**/.git/*,**/node_modules/**,**/dist/**,**/tmp/**,**/ios/**,**cache**,**/android/**,**/.next/**
+set wildignore=**/.git/**,**/node_modules/**,**/dist/**,**/tmp/**,**/ios/**,**cache**,**/android/**,**/.next/**
 set path=**
 set splitbelow
 set splitright
@@ -524,18 +524,45 @@ let g:vimexplorer_show_header = 0
 colorscheme jellybeans
 
 " jellybeans specific highlights
-hi SignColumn guibg=NONE ctermbg=NONE
-hi Normal guibg=#000000 ctermbg=black
-hi NonText guibg=#000000 ctermbg=black
-" listchars (trails/tabs) otherwise get jellybeans' lighter #151515 background
-hi Whitespace guibg=#000000 ctermbg=black
-hi SpecialKey guibg=#000000 ctermbg=black
-hi LineNr guibg=NONE ctermbg=NONE
-hi Comment gui=NONE cterm=NONE
-hi StatusLine gui=NONE cterm=NONE guifg=#e8e8d3 guibg=NONE
-hi StatusLineNC gui=NONE cterm=NONE
-hi! link StatusLineTerm StatusLine
-hi! link StatusLineTermNC StatusLineNC
+function! JellybeansHighlights() abort
+    hi SignColumn guibg=NONE ctermbg=NONE
+    hi Normal guibg=#000000 ctermbg=black
+    hi NonText guibg=#000000 ctermbg=black
+    " listchars (trails/tabs) otherwise get jellybeans' lighter #151515 background
+    hi Whitespace guibg=#000000 ctermbg=black
+    hi SpecialKey guibg=#000000 ctermbg=black
+    hi LineNr guibg=NONE ctermbg=NONE
+    hi Comment gui=NONE cterm=NONE
+    hi StatusLine gui=NONE cterm=NONE guifg=#e8e8d3 guibg=NONE
+    hi StatusLineNC gui=NONE cterm=NONE
+    hi! link StatusLineTerm StatusLine
+    hi! link StatusLineTermNC StatusLineNC
+endfunction
+call JellybeansHighlights()
+
+function! ApplyTablineHighlights() abort
+    let l:gui_fg = synIDattr(hlID('Normal'), 'fg#')
+    let l:gui_bg = synIDattr(hlID('Normal'), 'bg#')
+    let l:cterm_fg = synIDattr(hlID('Normal'), 'fg', 'cterm')
+    let l:cterm_bg = synIDattr(hlID('Normal'), 'bg', 'cterm')
+    hi TabLine term=NONE cterm=NONE ctermfg=243 ctermbg=234 gui=NONE guifg=#78786f guibg=#1a1a18
+    hi TabLineFill term=NONE cterm=NONE ctermfg=243 ctermbg=234 gui=NONE guifg=#78786f guibg=#1a1a18
+    let l:cmd = 'hi TabLineSel term=bold cterm=bold gui=bold'
+    if !empty(l:gui_fg)
+        let l:cmd .= ' guifg=' . l:gui_fg
+    endif
+    let l:cmd .= ' guibg=' . (empty(l:gui_bg) ? '#000000' : l:gui_bg)
+    if !empty(l:cterm_fg)
+        let l:cmd .= ' ctermfg=' . l:cterm_fg
+    endif
+    execute l:cmd . ' ctermbg=' . (empty(l:cterm_bg) ? '0' : l:cterm_bg)
+endfunction
+call ApplyTablineHighlights()
+augroup ColorSchemeHighlights
+    autocmd!
+    autocmd ColorScheme * call JellybeansHighlights()
+    autocmd ColorScheme * call ApplyTablineHighlights()
+augroup END
 
 " hi link htmlH1 Title
 " hi mkdHeading ctermfg=1

@@ -9,7 +9,7 @@ vim.o.ignorecase = true
 vim.o.smartcase = true
 vim.o.swapfile = false
 vim.o.termguicolors = true
-vim.o.wildignore = "**/.git/*,**/node_modules/**,**/dist/**,**/tmp/**,**/ios/**,**cache**,**/android/**,**/.next/**"
+vim.o.wildignore = "**/.git/**,**/node_modules/**,**/dist/**,**/tmp/**,**/ios/**,**cache**,**/android/**,**/.next/**"
 vim.o.path = "**"
 vim.o.hlsearch = false
 vim.o.splitbelow = true
@@ -583,6 +583,18 @@ hi Comment gui=NONE cterm=NONE
 hi StatusLine gui=NONE cterm=NONE guifg=#e8e8d3 guibg=NONE
 hi StatusLineNC gui=NONE cterm=NONE
 ]]
+
+local function apply_tabline_highlights()
+    local normal = vim.api.nvim_get_hl(0, { name = 'Normal', link = false })
+    local buffer_bg = normal.bg or '#000000'
+    local strip = '#1a1a18'
+    local muted = '#78786f'
+    vim.api.nvim_set_hl(0, 'TabLine', { fg = muted, bg = strip })
+    vim.api.nvim_set_hl(0, 'TabLineFill', { fg = muted, bg = strip })
+    vim.api.nvim_set_hl(0, 'TabLineSel', { fg = normal.fg, bg = buffer_bg, bold = true })
+end
+apply_tabline_highlights()
+autocmd('ColorScheme', { callback = apply_tabline_highlights })
 
 -- Sessionizer
 -- require("sessionizer")

@@ -5,13 +5,10 @@ function! CustomTabline()
 
     for i in range(tabpagenr('$'))
         let tabnr = i + 1
-        let name = gettabvar(tabnr, 'tab_name', 'Tab ' . tabnr)
+        let name = substitute(gettabvar(tabnr, 'tab_name', 'Tab ' . tabnr), '%', '%%', 'g')
 
-        let s .= tabnr == tabpagenr()
-            \ ? '%#TabLineSel#'
-            \ : '%#TabLine#'
-
-        let s .= '%' . tabnr . 'T ' . substitute(name, '%', '%%', 'g') . ' '
+        let s .= tabnr == tabpagenr() ? '%#TabLineSel#' : '%#TabLine#'
+        let s .= '%' . tabnr . 'T ' . name . ' '
     endfor
 
     return s . '%#TabLineFill#%T'
