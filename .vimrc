@@ -414,7 +414,6 @@ let g:plugins = [
     \ 'https://github.com/Ashik80/VimExplorer',
     \ 'https://github.com/Ashik80/vim-polyglot',
     \ 'https://github.com/Ashik80/VimProject',
-    \ 'https://github.com/Exafunction/windsurf.vim',
     \ 'https://github.com/mhinz/vim-signify',
     \ 'https://github.com/nanotech/jellybeans.vim',
     \ 'https://github.com/neoclide/coc.nvim',
