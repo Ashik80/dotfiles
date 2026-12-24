@@ -39,6 +39,7 @@ set completeopt=menuone,noinsert,fuzzy,popup,preview,noselect
 set guicursor=a:block-blinkon0
 set guioptions-=T
 set guioptions-=m
+set guioptions-=e
 
 " Cursor change
 "let &t_SI = "\e[6 q"
@@ -60,8 +61,11 @@ nnoremap <C-Left> :vertical resize -5<CR>
 nnoremap <C-Right> :vertical resize +5<CR>
 nnoremap <C-j> <cmd>cn<CR>
 nnoremap <C-k> <cmd>cp<CR>
-nnoremap g0 <cmd>tabfirst<CR>
-nnoremap g$ <cmd>tablast<CR>
+nnoremap g0 <cmd>call vimproject#tabfirst()<CR>
+nnoremap g$ <cmd>call vimproject#tablast()<CR>
+nnoremap gt <cmd>call vimproject#tabnext(v:count)<CR>
+nnoremap gT <cmd>call vimproject#tabprev(v:count)<CR>
+cnoreabbrev <expr> tabmove getcmdtype() ==# ':' && getcmdline() ==# 'tabmove' ? 'VimProjectTabMove' : 'tabmove'
 nnoremap <leader>tn <cmd>tabe<CR>
 
 " Get highlight group
@@ -402,7 +406,7 @@ function! TabNameFromCwd() abort
     if empty(name)
         return
     endif
-    execute 'TabRename ' . fnameescape(name)
+    execute 'VimProjectTabRename ' . name
 endfunction
 command! TabNameFromCwd call TabNameFromCwd()
 nnoremap <leader>tr <cmd>TabNameFromCwd<CR>
@@ -568,20 +572,13 @@ augroup END
 " hi CocFloating ctermbg=0
 
 " VimProject
-let g:project_rename_pending = 0
-function! s:ProjectRenameOnDirChanged() abort
-    if !g:project_rename_pending
-        return
-    endif
-    let g:project_rename_pending = 0
-    TabNameFromCwd
-endfunction
-autocmd DirChanged * call s:ProjectRenameOnDirChanged()
-nnoremap <leader>fc :let g:project_rename_pending = 1 <bar> call VimProjectCreate('find ~/src ~/Documents ~/projscripts ~/postgresql ~/dotfiles -type d \( -name node_modules -o -name .git -o -name *cache* -o -name .venv -o -name .cxx -o -name .nx \) -prune -o -type d -print')<CR>
-nnoremap <leader>fp :let g:project_rename_pending = 1 <bar> VimProjectOpen<CR>
+" set runtimepath+=/home/ashik/src/vim-plugin/VimProject
+nnoremap <leader>fc :call VimProjectCreate('find ~/src ~/Documents ~/projscripts ~/postgresql ~/dotfiles -type d \( -name node_modules -o -name .git -o -name *cache* -o -name .venv -o -name .cxx -o -name .nx \) -prune -o -type d -print')<CR>
+nnoremap <leader>fp :VimProjectOpen<CR>
 nnoremap <leader>ft :VimProjectTerm<CR>
 nnoremap <leader>fT :VimProjectTermNew<CR>
 nnoremap <leader>fl :VimProjectTermList<CR>
+nnoremap <leader>fw :VimProjectWorkspaces<CR>
 
 " VimAgents
 "set runtimepath+=/home/ashik/src/vim-plugin/VimAgents

@@ -54,8 +54,10 @@ vim.keymap.set('n', '<C-Left>', '<cmd>vertical resize -5<CR>')
 vim.keymap.set('n', '<C-Right>', '<cmd>vertical resize +5<CR>')
 vim.keymap.set('n', '<C-j>', '<cmd>cn<CR>')
 vim.keymap.set('n', '<C-k>', '<cmd>cp<CR>')
-vim.keymap.set('n', 'g0', '<cmd>tabfirst<CR>')
-vim.keymap.set('n', 'g$', '<cmd>tablast<CR>')
+vim.keymap.set('n', 'g0', '<cmd>call vimproject#tabfirst()<CR>')
+vim.keymap.set('n', 'g$', '<cmd>call vimproject#tablast()<CR>')
+vim.keymap.set('n', 'gt', '<cmd>call vimproject#tabnext(v:count)<CR>')
+vim.keymap.set('n', 'gT', '<cmd>call vimproject#tabprev(v:count)<CR>')
 vim.keymap.set('n', '<leader>tn', '<cmd>tabe<CR>')
 vim.keymap.set('c', '<Down>', function()
   return vim.fn.pumvisible() == 1 and '<C-n>' or '<Down>'
@@ -489,7 +491,7 @@ vim.api.nvim_create_user_command("TabNameFromCwd", function()
         local name = vim.trim(obj.stdout or "")
         if name == "" then return end
         vim.schedule(function()
-            vim.cmd("TabRename " .. vim.fn.fnameescape(name))
+            vim.cmd("VimProjectTabRename " .. name)
         end)
     end)
 end, {})
@@ -607,16 +609,9 @@ require("compile")
 require("clipper")
 
 -- VimProject
-local project_pending = false
-autocmd('DirChanged', {
-    callback = function()
-        if not project_pending then return end
-        project_pending = false
-        vim.cmd('TabNameFromCwd')
-    end,
-})
+-- vim.opt.runtimepath:append("/home/ashik/src/vim-plugin/VimProject")
+vim.cmd([[cnoreabbrev <expr> tabmove getcmdtype() ==# ':' && getcmdline() ==# 'tabmove' ? 'VimProjectTabMove' : 'tabmove']])
 vim.keymap.set("n", "<leader>fc", function()
-    project_pending = true
     vim.fn.VimProjectCreate([[
     find ~/src ~/Documents ~/projscripts ~/postgresql ~/dotfiles \
         -type d \( -name node_modules -o -name .git -o -name *cache* -o -name .venv -o -name .cxx -o -name .nx \) \
@@ -624,12 +619,12 @@ vim.keymap.set("n", "<leader>fc", function()
     ]])
 end, { desc = "Create or visit project" })
 vim.keymap.set("n", "<leader>fp", function()
-    project_pending = true
     vim.cmd('VimProjectOpen')
 end, { desc = "Open saved project" })
 vim.keymap.set("n", "<leader>ft", "<cmd>VimProjectTerm<CR>", { desc = "Open project shell" })
 vim.keymap.set("n", "<leader>fT", "<cmd>VimProjectTermNew<CR>", { desc = "New project shell" })
 vim.keymap.set("n", "<leader>fl", "<cmd>VimProjectTermList<CR>", { desc = "List project shells" })
+vim.keymap.set("n", "<leader>fw", "<cmd>VimProjectWorkspaces<CR>", { desc = "List workspaces" })
 
 -- VimAgents
 -- vim.opt.runtimepath:append("/home/ashik/src/vim-plugin/VimAgents")
