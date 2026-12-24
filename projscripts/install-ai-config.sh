@@ -14,7 +14,16 @@ node -e 'const [major, minor] = process.versions.node.split(".").map(Number); if
 SCRIPT_PATH="$(node -e 'console.log(require("node:fs").realpathSync(process.argv[1]))' "${BASH_SOURCE[0]}")"
 DOTFILES="$(cd "$(dirname "$SCRIPT_PATH")/.." && pwd)"
 # Symlinks come from dotfiles-stow.sh; warn when that has not run yet.
-for relative in .pi/agent/settings.json .pi/agent/agents .agents/skills .claude/CLAUDE.md .hermes/config.yaml; do
+for relative in \
+    .pi/agent/settings.json \
+    .pi/agent/AGENTS.md \
+    .pi/agent/presets.json \
+    .pi/agent/agents \
+    .pi/agent/prompts \
+    .pi/agent/extensions \
+    .agents/skills \
+    .claude/CLAUDE.md \
+    .hermes/config.yaml; do
     if [[ ! -L "$HOME/$relative" ]]; then
         printf 'manual setup:    %s is not linked, run projscripts/dotfiles-stow.sh\n' "$relative"
         break

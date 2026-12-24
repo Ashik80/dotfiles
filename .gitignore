@@ -31,6 +31,7 @@
 .pi/agent/models-store.json
 .pi/agent/git/
 .pi/agent/bin/
+.pi/agent/memory/
 .agents/skills/.trash/
 .asana/config.json
 

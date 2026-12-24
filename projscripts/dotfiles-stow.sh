@@ -30,8 +30,9 @@ STAMP="$(date +%Y%m%d-%H%M%S)"
 
 # Machine-local state lives here. These must exist before stowing, otherwise
 # stow folds the directory itself into dotfiles and pi/claude/hermes write auth
-# tokens and session history into the repository.
-RUNTIME_DIRS=(.agents .claude .codex .config .hermes .local/bin .local/share/applications .pi/agent)
+# tokens and session history into the repository. Pi learned memory lives in
+# .pi/agent/memory and stays machine-local too.
+RUNTIME_DIRS=(.agents .claude .codex .config .hermes .local/bin .local/share/applications .pi/agent .pi/agent/memory)
 
 STOW_FLAGS=()
 if [[ "$DRY_RUN" == 1 ]]; then

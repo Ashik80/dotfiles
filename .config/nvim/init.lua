@@ -495,6 +495,8 @@ vim.api.nvim_create_user_command("TabNameFromCwd", function()
 end, {})
 vim.keymap.set('n', '<leader>tr', '<cmd>TabNameFromCwd<CR>')
 
+require('vim._core.ui2').enable()
+
 -- Plugins
 local plugins = {
     'https://github.com/Ashik80/VimAgents',

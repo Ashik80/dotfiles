@@ -16,6 +16,7 @@ make_repo() {
     local repo="$1"
     mkdir -p "$repo/projscripts" \
         "$repo/.pi/agent/agents" \
+        "$repo/.pi/agent/extensions" \
         "$repo/.config/nvim" \
         "$repo/.claude" \
         "$repo/.codex" \
@@ -25,6 +26,8 @@ make_repo() {
     cp "$REPO_ROOT/projscripts/dotfiles-stow.sh" "$repo/projscripts/"
     printf '%s\n' '{}' > "$repo/.pi/agent/settings.json"
     printf '%s\n' agent > "$repo/.pi/agent/agents/test.md"
+    printf '%s\n' extension > "$repo/.pi/agent/extensions/memory.ts"
+    printf '%s\n' extension > "$repo/.pi/agent/extensions/skills.ts"
     printf '%s\n' nvim > "$repo/.config/nvim/init.lua"
     printf '%s\n' claude > "$repo/.claude/CLAUDE.md"
     printf '%s\n' codex > "$repo/.codex/AGENTS.md"
@@ -51,6 +54,12 @@ is_link_to "$SANDBOX/home/.pi/agent/settings.json" "$SANDBOX/dotfiles/.pi/agent/
     fail 'settings.json was not linked'
 is_link_to "$SANDBOX/home/.pi/agent/agents" "$SANDBOX/dotfiles/.pi/agent/agents" ||
     fail 'agents directory was not linked'
+[[ -f "$SANDBOX/home/.pi/agent/extensions/memory.ts" ]] &&
+    [[ "$(readlink -f "$SANDBOX/home/.pi/agent/extensions/memory.ts")" == "$(readlink -f "$SANDBOX/dotfiles/.pi/agent/extensions/memory.ts")" ]] ||
+    fail 'memory extension was not linked'
+[[ -f "$SANDBOX/home/.pi/agent/extensions/skills.ts" ]] &&
+    [[ "$(readlink -f "$SANDBOX/home/.pi/agent/extensions/skills.ts")" == "$(readlink -f "$SANDBOX/dotfiles/.pi/agent/extensions/skills.ts")" ]] ||
+    fail 'skills extension was not linked'
 is_link_to "$SANDBOX/home/.config/nvim" "$SANDBOX/dotfiles/.config/nvim" ||
     fail 'config entry was not linked'
 is_link_to "$SANDBOX/home/.vimrc" "$SANDBOX/dotfiles/.vimrc" || fail 'vimrc was not linked'
@@ -63,7 +72,7 @@ is_link_to "$SANDBOX/home/.local/bin/asana" "$SANDBOX/dotfiles/.agents/skills/as
 is_link_to "$SANDBOX/dotfiles/.claude/skills" "$SANDBOX/dotfiles/.agents/skills" ||
     fail 'in-repo cross link is missing'
 
-for directory in .pi .pi/agent .config .claude .codex .agents .local/bin; do
+for directory in .pi .pi/agent .pi/agent/memory .config .claude .codex .agents .local/bin; do
     [[ -d "$SANDBOX/home/$directory" && ! -L "$SANDBOX/home/$directory" ]] ||
         fail "runtime directory was replaced by a link: $directory"
 done
@@ -75,11 +84,17 @@ printf '%s\n' token > "$SANDBOX/home/.pi/agent/auth.json"
     fail 'auth.json is not a real file'
 [[ ! -e "$SANDBOX/dotfiles/.pi/agent/auth.json" ]] || fail 'auth.json leaked into dotfiles'
 
+# Learned Pi memory is machine-local and must stay out of the repository.
+printf '%s\n' learned > "$SANDBOX/home/.pi/agent/memory/MEMORY.md"
+[[ ! -e "$SANDBOX/dotfiles/.pi/agent/memory/MEMORY.md" ]] || fail 'memory leaked into dotfiles'
+
 # Re-running reconciles without taking over or backing up anything.
 HOME="$SANDBOX/home" "$SANDBOX/dotfiles/projscripts/dotfiles-stow.sh" > "$SANDBOX/second-run.log"
 grep -qE "^(relinked|backed up|created):" "$SANDBOX/second-run.log" && fail 'second run took over paths'
 is_link_to "$SANDBOX/home/.pi/agent/settings.json" "$SANDBOX/dotfiles/.pi/agent/settings.json" ||
     fail 'second run broke an existing link'
+[[ "$(< "$SANDBOX/home/.pi/agent/memory/MEMORY.md")" == learned ]] ||
+    fail 'second run changed machine-local memory'
 
 # Adding a file links it; deleting one drops the stale link.
 printf '%s\n' extra > "$SANDBOX/dotfiles/.extrarc"

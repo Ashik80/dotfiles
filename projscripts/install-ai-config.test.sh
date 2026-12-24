@@ -47,7 +47,7 @@ for extension in confirm-destructive.ts git-checkpoint.ts notify.ts preset.ts pr
 done
 
 COMMAND_LOG="$SANDBOX/plugin-commands.log"
-for command in claude codex npm pi; do
+for command in claude codex npm pi hermes; do
     cat > "$SANDBOX/bin/$command" <<'EOF'
 #!/usr/bin/env bash
 printf '%s %s\n' "$(basename "$0")" "$*" >> "$AI_CONFIG_COMMAND_LOG"
@@ -80,11 +80,16 @@ grep -Fq 'is not linked, run projscripts/dotfiles-stow.sh' "$SANDBOX/unlinked.lo
     { printf 'error: install script created links; dotfiles-stow.sh owns those\n' >&2; exit 1; }
 
 # With links in place the warning disappears and nothing is duplicated.
-mkdir -p "$GLOBAL_HOME/.pi/agent" "$GLOBAL_HOME/.agents" "$GLOBAL_HOME/.claude"
+mkdir -p "$GLOBAL_HOME/.pi/agent" "$GLOBAL_HOME/.agents" "$GLOBAL_HOME/.claude" "$GLOBAL_HOME/.hermes"
 ln -s "$REPO_ROOT/.pi/agent/settings.json" "$GLOBAL_HOME/.pi/agent/settings.json"
+ln -s "$REPO_ROOT/.pi/agent/AGENTS.md" "$GLOBAL_HOME/.pi/agent/AGENTS.md"
+ln -s "$REPO_ROOT/.pi/agent/presets.json" "$GLOBAL_HOME/.pi/agent/presets.json"
 ln -s "$REPO_ROOT/.pi/agent/agents" "$GLOBAL_HOME/.pi/agent/agents"
+ln -s "$REPO_ROOT/.pi/agent/prompts" "$GLOBAL_HOME/.pi/agent/prompts"
+ln -s "$REPO_ROOT/.pi/agent/extensions" "$GLOBAL_HOME/.pi/agent/extensions"
 ln -s "$REPO_ROOT/.agents/skills" "$GLOBAL_HOME/.agents/skills"
 ln -s "$REPO_ROOT/.claude/CLAUDE.md" "$GLOBAL_HOME/.claude/CLAUDE.md"
+ln -s "$REPO_ROOT/.hermes/config.yaml" "$GLOBAL_HOME/.hermes/config.yaml"
 printf '%s\n' local-auth > "$GLOBAL_HOME/.pi/agent/auth.json"
 AI_CONFIG_COMMAND_LOG="$COMMAND_LOG" PATH="$SANDBOX/bin:$PATH" HOME="$GLOBAL_HOME" "$REPO_ROOT/projscripts/install-ai-config.sh" > "$SANDBOX/linked.log"
 grep -Fq 'is not linked' "$SANDBOX/linked.log" &&
