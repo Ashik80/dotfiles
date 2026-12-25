@@ -480,29 +480,13 @@ autocmd('FileType', {
     end
 })
 
--- Rename tabs with the current working directory
-vim.api.nvim_create_user_command("TabNameFromCwd", function()
-    vim.system({ "basename", vim.fn.getcwd() }, { text = true }, function(obj)
-        if obj.code ~= 0 then
-            vim.notify("basename failed: " .. (obj.stderr or ""), vim.log.levels.ERROR)
-            return
-        end
-        local name = vim.trim(obj.stdout or "")
-        if name == "" then return end
-        vim.schedule(function()
-            vim.cmd("VimProjectTabRename " .. name)
-        end)
-    end)
-end, {})
-vim.keymap.set('n', '<leader>tr', '<cmd>TabNameFromCwd<CR>')
-
 require('vim._core.ui2').enable()
 
 -- Plugins
 local plugins = {
     'https://github.com/Ashik80/VimAgents',
     'https://github.com/Ashik80/VimExplorer',
-    -- 'https://github.com/Ashik80/VimProject',
+    'https://github.com/Ashik80/VimProject',
     'https://github.com/brenoprata10/nvim-highlight-colors',
     'https://github.com/lewis6991/gitsigns.nvim',
     'https://github.com/mason-org/mason.nvim',
@@ -608,7 +592,7 @@ require("compile")
 require("clipper")
 
 -- VimProject
-vim.opt.runtimepath:append("/home/ashik/src/vim-plugin/VimProject")
+-- vim.opt.runtimepath:append("/home/ashik/src/vim-plugin/VimProject")
 vim.cmd([[cnoreabbrev <expr> tabmove getcmdtype() ==# ':' && getcmdline() ==# 'tabmove' ? 'VimProjectTabMove' : 'tabmove']])
 vim.keymap.set("n", "<leader>lc", function()
     vim.fn.VimProjectCreate([[
@@ -625,6 +609,22 @@ vim.keymap.set("n", "<leader>ll", "<cmd>VimProjectLast<CR>", { desc = "Last work
 vim.keymap.set("n", "<leader>lw", function()
     vim.cmd('VimProjectOpen')
 end, { desc = "Open saved project" })
+
+-- Rename tabs with the current working directory
+vim.api.nvim_create_user_command("TabNameFromCwd", function()
+    vim.system({ "basename", vim.fn.getcwd() }, { text = true }, function(obj)
+        if obj.code ~= 0 then
+            vim.notify("basename failed: " .. (obj.stderr or ""), vim.log.levels.ERROR)
+            return
+        end
+        local name = vim.trim(obj.stdout or "")
+        if name == "" then return end
+        vim.schedule(function()
+            vim.cmd("VimProjectTabRename " .. name)
+        end)
+    end)
+end, {})
+vim.keymap.set('n', '<leader>tr', '<cmd>TabNameFromCwd<CR>')
 
 -- VimAgents
 -- vim.opt.runtimepath:append("/home/ashik/src/vim-plugin/VimAgents")

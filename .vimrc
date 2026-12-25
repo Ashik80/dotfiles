@@ -65,7 +65,6 @@ nnoremap g0 <cmd>call vimproject#tabfirst()<CR>
 nnoremap g$ <cmd>call vimproject#tablast()<CR>
 nnoremap gt <cmd>call vimproject#tabnext(v:count)<CR>
 nnoremap gT <cmd>call vimproject#tabprev(v:count)<CR>
-cnoreabbrev <expr> tabmove getcmdtype() ==# ':' && getcmdline() ==# 'tabmove' ? 'VimProjectTabMove' : 'tabmove'
 nnoremap <leader>tn <cmd>tabe<CR>
 
 " Get highlight group
@@ -390,30 +389,13 @@ function! RunShellBuffer() abort
   redraw!
 endfunction
 
-" Rename tabs with the current working directory
-function! TabNameFromCwd() abort
-    let name = trim(system('basename ' . shellescape(getcwd())))
-    if v:shell_error
-        echohl ErrorMsg
-        echomsg 'basename failed'
-        echohl None
-        return
-    endif
-    if empty(name)
-        return
-    endif
-    execute 'VimProjectTabRename ' . name
-endfunction
-command! TabNameFromCwd call TabNameFromCwd()
-nnoremap <leader>tr <cmd>TabNameFromCwd<CR>
-
 " Plugins
 let g:codeium_enabled = v:false
 let g:plugins = [
     \ 'https://github.com/Ashik80/VimAgents',
     \ 'https://github.com/Ashik80/VimExplorer',
     \ 'https://github.com/Ashik80/vim-polyglot',
-    "\ 'https://github.com/Ashik80/VimProject',
+    \ 'https://github.com/Ashik80/VimProject',
     \ 'https://github.com/mhinz/vim-signify',
     \ 'https://github.com/nanotech/jellybeans.vim',
     \ 'https://github.com/neoclide/coc.nvim',
@@ -568,7 +550,8 @@ augroup END
 " hi CocFloating ctermbg=0
 
 " VimProject
- set runtimepath+=/home/ashik/src/vim-plugin/VimProject
+" set runtimepath+=/home/ashik/src/vim-plugin/VimProject
+cnoreabbrev <expr> tabmove getcmdtype() ==# ':' && getcmdline() ==# 'tabmove' ? 'VimProjectTabMove' : 'tabmove'
 nnoremap <leader>lc :call VimProjectCreate('find ~/src ~/Documents ~/projscripts ~/postgresql ~/dotfiles -type d \( -name node_modules -o -name .git -o -name *cache* -o -name .venv -o -name .cxx -o -name .nx \) -prune -o -type d -print')<CR>
 nnoremap <leader>lf :VimProjectWorkspaces<CR>
 nnoremap <leader>lt :VimProjectTerm<CR>
@@ -576,6 +559,23 @@ nnoremap <leader>lT :VimProjectTermNew<CR>
 nnoremap <leader>ls :VimProjectTermList<CR>
 nnoremap <leader>ll :VimProjectLast<CR>
 nnoremap <leader>lw :VimProjectOpen<CR>
+
+" Rename tabs with the current working directory
+function! TabNameFromCwd() abort
+    let name = trim(system('basename ' . shellescape(getcwd())))
+    if v:shell_error
+        echohl ErrorMsg
+        echomsg 'basename failed'
+        echohl None
+        return
+    endif
+    if empty(name)
+        return
+    endif
+    execute 'VimProjectTabRename ' . name
+endfunction
+command! TabNameFromCwd call TabNameFromCwd()
+nnoremap <leader>tr <cmd>TabNameFromCwd<CR>
 
 " VimAgents
 "set runtimepath+=/home/ashik/src/vim-plugin/VimAgents
