@@ -578,6 +578,7 @@ nnoremap <leader>lf :VimProjectWorkspaces<CR>
 nnoremap <leader>lt :VimProjectTerm<CR>
 nnoremap <leader>lT :VimProjectTermNew<CR>
 nnoremap <leader>ls :VimProjectTermList<CR>
+nnoremap <leader>ll :VimProjectLast<CR>
 nnoremap <leader>lw :VimProjectOpen<CR>
 
 " VimAgents

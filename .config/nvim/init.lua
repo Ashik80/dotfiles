@@ -622,6 +622,7 @@ vim.keymap.set("n", "<leader>lf", "<cmd>VimProjectWorkspaces<CR>", { desc = "Lis
 vim.keymap.set("n", "<leader>lt", "<cmd>VimProjectTerm<CR>", { desc = "Open project shell" })
 vim.keymap.set("n", "<leader>lT", "<cmd>VimProjectTermNew<CR>", { desc = "New project shell" })
 vim.keymap.set("n", "<leader>ls", "<cmd>VimProjectTermList<CR>", { desc = "List project shells" })
+vim.keymap.set("n", "<leader>ll", "<cmd>VimProjectLast<CR>", { desc = "Last workspace" })
 vim.keymap.set("n", "<leader>lw", function()
     vim.cmd('VimProjectOpen')
 end, { desc = "Open saved project" })
