@@ -290,8 +290,8 @@ end
 autocmd('FileType', {
     pattern = 'sql',
     callback = function()
-        vim.keymap.set('n', '<leader>ld', pick_database, { buffer = true, desc = 'Pick database' })
-        vim.keymap.set('n', '<leader>lc', compile_psql_file, { buffer = true, desc = 'Compile SQL file' })
+        vim.keymap.set('n', '<leader>pd', pick_database, { buffer = true, desc = 'Pick database' })
+        vim.keymap.set('n', '<leader>pb', compile_psql_file, { buffer = true, desc = 'Compile SQL file' })
         vim.bo.completefunc = 'v:lua.SqlTableComplete'
         vim.bo.omnifunc = '' -- runtime ftplugin sets sqlcomplete, which we don't want
     end,
@@ -611,30 +611,30 @@ require("clipper")
 -- VimProject
 -- vim.opt.runtimepath:append("/home/ashik/src/vim-plugin/VimProject")
 vim.cmd([[cnoreabbrev <expr> tabmove getcmdtype() ==# ':' && getcmdline() ==# 'tabmove' ? 'VimProjectTabMove' : 'tabmove']])
-vim.keymap.set("n", "<leader>fc", function()
+vim.keymap.set("n", "<leader>lc", function()
     vim.fn.VimProjectCreate([[
     find ~/src ~/Documents ~/projscripts ~/postgresql ~/dotfiles \
         -type d \( -name node_modules -o -name .git -o -name *cache* -o -name .venv -o -name .cxx -o -name .nx \) \
         -prune -o -type d -print
     ]])
 end, { desc = "Create or visit project" })
-vim.keymap.set("n", "<leader>fp", function()
+vim.keymap.set("n", "<leader>lf", "<cmd>VimProjectWorkspaces<CR>", { desc = "List workspaces" })
+vim.keymap.set("n", "<leader>lt", "<cmd>VimProjectTerm<CR>", { desc = "Open project shell" })
+vim.keymap.set("n", "<leader>lT", "<cmd>VimProjectTermNew<CR>", { desc = "New project shell" })
+vim.keymap.set("n", "<leader>ls", "<cmd>VimProjectTermList<CR>", { desc = "List project shells" })
+vim.keymap.set("n", "<leader>lw", function()
     vim.cmd('VimProjectOpen')
 end, { desc = "Open saved project" })
-vim.keymap.set("n", "<leader>ft", "<cmd>VimProjectTerm<CR>", { desc = "Open project shell" })
-vim.keymap.set("n", "<leader>fT", "<cmd>VimProjectTermNew<CR>", { desc = "New project shell" })
-vim.keymap.set("n", "<leader>fl", "<cmd>VimProjectTermList<CR>", { desc = "List project shells" })
-vim.keymap.set("n", "<leader>fw", "<cmd>VimProjectWorkspaces<CR>", { desc = "List workspaces" })
 
 -- VimAgents
 -- vim.opt.runtimepath:append("/home/ashik/src/vim-plugin/VimAgents")
-vim.keymap.set("n", "<leader>lp", "<cmd>VimAgent pi<CR>", { desc = "Pi" })
-vim.keymap.set("n", "<leader>lP", "<cmd>VimAgentNew pi<CR>", { desc = "Pi new" })
-vim.keymap.set("n", "<leader>lc", "<cmd>VimAgent claude<CR>", { desc = "Claude" })
-vim.keymap.set("n", "<leader>lC", "<cmd>VimAgentNew claude<CR>", { desc = "Claude new" })
-vim.keymap.set("n", "<leader>lh", "<cmd>VimAgent hermes<CR>", { desc = "Hermes" })
-vim.keymap.set("n", "<leader>lH", "<cmd>VimAgentNew hermes<CR>", { desc = "Hermes new" })
-vim.keymap.set("n", "<leader>ll", "<cmd>VimAgentList<CR>", { desc = "List agents" })
+vim.keymap.set("n", "<leader>ap", "<cmd>VimAgent pi<CR>", { desc = "Pi" })
+vim.keymap.set("n", "<leader>aP", "<cmd>VimAgentNew pi<CR>", { desc = "Pi new" })
+vim.keymap.set("n", "<leader>ac", "<cmd>VimAgent claude<CR>", { desc = "Claude" })
+vim.keymap.set("n", "<leader>aC", "<cmd>VimAgentNew claude<CR>", { desc = "Claude new" })
+vim.keymap.set("n", "<leader>ah", "<cmd>VimAgent hermes<CR>", { desc = "Hermes" })
+vim.keymap.set("n", "<leader>aH", "<cmd>VimAgentNew hermes<CR>", { desc = "Hermes new" })
+vim.keymap.set("n", "<leader>aa", "<cmd>VimAgentList<CR>", { desc = "List agents" })
 
 -- Live pi subagent transcript in a split (Alt+S inside a pi terminal)
 require("subagent")

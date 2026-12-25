@@ -248,8 +248,8 @@ augroup END
 
 function! SqlPickerSetup() abort
     setlocal completefunc=SqlTableComplete
-    nnoremap <silent> <buffer> <leader>ld :call PickDatabase()<CR>
-    nnoremap <silent> <buffer> <leader>lc :call CompilePsqlFile()<CR>
+    nnoremap <silent> <buffer> <leader>pd :call PickDatabase()<CR>
+    nnoremap <silent> <buffer> <leader>pb :call CompilePsqlFile()<CR>
 endfunction
 
 function! PickDatabase() abort
@@ -573,19 +573,19 @@ augroup END
 
 " VimProject
 " set runtimepath+=/home/ashik/src/vim-plugin/VimProject
-nnoremap <leader>fc :call VimProjectCreate('find ~/src ~/Documents ~/projscripts ~/postgresql ~/dotfiles -type d \( -name node_modules -o -name .git -o -name *cache* -o -name .venv -o -name .cxx -o -name .nx \) -prune -o -type d -print')<CR>
-nnoremap <leader>fp :VimProjectOpen<CR>
-nnoremap <leader>ft :VimProjectTerm<CR>
-nnoremap <leader>fT :VimProjectTermNew<CR>
-nnoremap <leader>fl :VimProjectTermList<CR>
-nnoremap <leader>fw :VimProjectWorkspaces<CR>
+nnoremap <leader>lc :call VimProjectCreate('find ~/src ~/Documents ~/projscripts ~/postgresql ~/dotfiles -type d \( -name node_modules -o -name .git -o -name *cache* -o -name .venv -o -name .cxx -o -name .nx \) -prune -o -type d -print')<CR>
+nnoremap <leader>lf :VimProjectWorkspaces<CR>
+nnoremap <leader>lt :VimProjectTerm<CR>
+nnoremap <leader>lT :VimProjectTermNew<CR>
+nnoremap <leader>ls :VimProjectTermList<CR>
+nnoremap <leader>lw :VimProjectOpen<CR>
 
 " VimAgents
 "set runtimepath+=/home/ashik/src/vim-plugin/VimAgents
-nnoremap <leader>lp :VimAgent pi<CR>
-nnoremap <leader>lP :VimAgentNew pi<CR>
-nnoremap <leader>lc :VimAgent claude<CR>
-nnoremap <leader>lC :VimAgentNew claude<CR>
-nnoremap <leader>ll :VimAgentList<CR>
-nnoremap <leader>lh :VimAgent hermes<CR>
-nnoremap <leader>lH :VimAgentNew hermes<CR>
+nnoremap <leader>ap :VimAgent pi<CR>
+nnoremap <leader>aP :VimAgentNew pi<CR>
+nnoremap <leader>ac :VimAgent claude<CR>
+nnoremap <leader>aC :VimAgentNew claude<CR>
+nnoremap <leader>aa :VimAgentList<CR>
+nnoremap <leader>ah :VimAgent hermes<CR>
+nnoremap <leader>aH :VimAgentNew hermes<CR>
