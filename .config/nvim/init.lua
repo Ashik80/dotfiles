@@ -58,6 +58,8 @@ vim.keymap.set('n', 'g0', '<cmd>call vimproject#tabfirst()<CR>')
 vim.keymap.set('n', 'g$', '<cmd>call vimproject#tablast()<CR>')
 vim.keymap.set('n', 'gt', '<cmd>call vimproject#tabnext(v:count)<CR>')
 vim.keymap.set('n', 'gT', '<cmd>call vimproject#tabprev(v:count)<CR>')
+vim.keymap.set('n', '<C-PageDown>', '<cmd>call vimproject#tabnext(v:count)<CR>')
+vim.keymap.set('n', '<C-PageUp>', '<cmd>call vimproject#tabprev(v:count)<CR>')
 vim.keymap.set('n', '<leader>tn', '<cmd>tabe<CR>')
 vim.keymap.set('c', '<Down>', function()
   return vim.fn.pumvisible() == 1 and '<C-n>' or '<Down>'
@@ -554,6 +556,7 @@ vim.keymap.set('n', '<leader>gh', require('gitsigns').preview_hunk, { noremap = 
 require('nvim-highlight-colors').setup({})
 
 -- VimExplorer
+-- vim.opt.runtimepath:append("/home/ashik/src/vim-plugin/VimExplorer")
 vim.g.vimexplorer_show_hidden = 1
 vim.g.vimexplorer_show_header = 0
 

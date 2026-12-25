@@ -65,6 +65,8 @@ nnoremap g0 <cmd>call vimproject#tabfirst()<CR>
 nnoremap g$ <cmd>call vimproject#tablast()<CR>
 nnoremap gt <cmd>call vimproject#tabnext(v:count)<CR>
 nnoremap gT <cmd>call vimproject#tabprev(v:count)<CR>
+nnoremap <C-PageDown> <cmd>call vimproject#tabnext(v:count)<CR>
+nnoremap <C-PageUp> <cmd>call vimproject#tabprev(v:count)<CR>
 nnoremap <leader>tn <cmd>tabe<CR>
 
 " Get highlight group
@@ -477,6 +479,7 @@ let g:colorhighlighter_filetypes = [
       \ ]
 
 " VimExplorer
+" set runtimepath+=/home/ashik/src/vim-plugin/VimExplorer
 let g:vimexplorer_show_hidden = 1
 let g:vimexplorer_show_header = 0
 
