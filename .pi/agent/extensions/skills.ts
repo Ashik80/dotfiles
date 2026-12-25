@@ -45,8 +45,8 @@ type ViewedState = {
 };
 
 // Shared across module instances so an import from memory.ts sees the same marks.
-const VIEW_STATE: ViewedState = ((globalThis as { __pipkinSkillViewState?: ViewedState })
-	.__pipkinSkillViewState ??= { viewed: new Map() });
+const VIEW_STATE: ViewedState = ((globalThis as { __piSkillsViewState?: ViewedState })
+	.__piSkillsViewState ??= { viewed: new Map() });
 
 function markViewed(sessionId: string, absPath: string): void {
 	if (VIEW_STATE.viewed.size > 50) VIEW_STATE.viewed.clear();
