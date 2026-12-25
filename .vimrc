@@ -75,10 +75,7 @@ function! SynGroup()
 endfun
 command! Inspect call SynGroup()
 
-" Open terminal in a tab
-command! -nargs=* -complete=shellcmd Term tabnew | term ++curwin <args>
-
-" Home shell in a split; the uppercase variant adds numbered shells
+" Home shell in the current window; the uppercase variant adds numbered shells
 function! HomeShell(fresh) abort
     let shells = {}
     for info in getbufinfo()
@@ -96,7 +93,7 @@ function! HomeShell(fresh) abort
     elseif has_key(shells, name)
         let windows = win_findbuf(shells[name])
         if empty(windows)
-            execute 'botright sbuffer ' . shells[name]
+            execute 'buffer ' . shells[name]
         else
             call win_gotoid(windows[0])
         endif
@@ -104,8 +101,7 @@ function! HomeShell(fresh) abort
         return
     endif
 
-    botright new
-    execute 'resize ' . (&lines / 2)
+    enew
     let buffer = bufnr('%')
     if term_start([&shell], {'curwin': 1, 'cwd': expand('~')}) <= 0
         execute 'silent! bwipeout! ' . buffer
@@ -417,7 +413,7 @@ let g:plugins = [
     \ 'https://github.com/Ashik80/VimAgents',
     \ 'https://github.com/Ashik80/VimExplorer',
     \ 'https://github.com/Ashik80/vim-polyglot',
-    \ 'https://github.com/Ashik80/VimProject',
+    "\ 'https://github.com/Ashik80/VimProject',
     \ 'https://github.com/mhinz/vim-signify',
     \ 'https://github.com/nanotech/jellybeans.vim',
     \ 'https://github.com/neoclide/coc.nvim',
@@ -572,7 +568,7 @@ augroup END
 " hi CocFloating ctermbg=0
 
 " VimProject
-" set runtimepath+=/home/ashik/src/vim-plugin/VimProject
+ set runtimepath+=/home/ashik/src/vim-plugin/VimProject
 nnoremap <leader>lc :call VimProjectCreate('find ~/src ~/Documents ~/projscripts ~/postgresql ~/dotfiles -type d \( -name node_modules -o -name .git -o -name *cache* -o -name .venv -o -name .cxx -o -name .nx \) -prune -o -type d -print')<CR>
 nnoremap <leader>lf :VimProjectWorkspaces<CR>
 nnoremap <leader>lt :VimProjectTerm<CR>

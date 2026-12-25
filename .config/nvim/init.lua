@@ -91,7 +91,7 @@ command("Term", function()
     vim.cmd [[tabnew | terminal]]
 end, {})
 
--- Home shell in a split; the uppercase variant adds numbered shells
+-- Home shell in the current window; the uppercase variant adds numbered shells
 local function home_shell(fresh)
     local shells = {}
     for _, buf in ipairs(vim.api.nvim_list_bufs()) do
@@ -109,7 +109,7 @@ local function home_shell(fresh)
     elseif shells[name] then
         local windows = vim.fn.win_findbuf(shells[name])
         if #windows == 0 then
-            vim.cmd("botright sbuffer " .. shells[name])
+            vim.api.nvim_set_current_buf(shells[name])
         else
             vim.api.nvim_set_current_win(windows[1])
         end
@@ -117,9 +117,8 @@ local function home_shell(fresh)
         return
     end
 
-    vim.cmd("botright new")
-    vim.cmd("resize " .. math.floor(vim.o.lines / 2))
-    local buf = vim.api.nvim_get_current_buf()
+    local buf = vim.api.nvim_create_buf(false, true)
+    vim.api.nvim_set_current_buf(buf)
     if vim.fn.termopen({ vim.o.shell }, { cwd = vim.fn.expand("~") }) <= 0 then
         vim.cmd("bwipeout! " .. buf)
         vim.notify("Could not start shell", vim.log.levels.ERROR)
@@ -503,7 +502,7 @@ require('vim._core.ui2').enable()
 local plugins = {
     'https://github.com/Ashik80/VimAgents',
     'https://github.com/Ashik80/VimExplorer',
-    'https://github.com/Ashik80/VimProject',
+    -- 'https://github.com/Ashik80/VimProject',
     'https://github.com/brenoprata10/nvim-highlight-colors',
     'https://github.com/lewis6991/gitsigns.nvim',
     'https://github.com/mason-org/mason.nvim',
@@ -609,7 +608,7 @@ require("compile")
 require("clipper")
 
 -- VimProject
--- vim.opt.runtimepath:append("/home/ashik/src/vim-plugin/VimProject")
+vim.opt.runtimepath:append("/home/ashik/src/vim-plugin/VimProject")
 vim.cmd([[cnoreabbrev <expr> tabmove getcmdtype() ==# ':' && getcmdline() ==# 'tabmove' ? 'VimProjectTabMove' : 'tabmove']])
 vim.keymap.set("n", "<leader>lc", function()
     vim.fn.VimProjectCreate([[
